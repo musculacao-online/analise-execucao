@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análise de execução | Musculação Online</title>
+<meta name="description" content="Mande o vídeo da sua série e veja, repetição por repetição, onde a execução quebra.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0f;--ink:#f1ede6;--mut:#a8a39a;--soft:#cfcac1;--card:#1a1a1a;--line:#333;--acc:#ff5a1f;--ok:#2ecc71;--warn:#f5b800;--bad:#ff4d4f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:20px 24px 40px}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.04;margin:0}
+h1{font-size:34px}h2{font-size:26px}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px}
+.mut{color:var(--mut);font-size:13px;line-height:1.4}
+.soft{color:var(--soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 18px Barlow,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.sec{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid #3a3a3a;background:transparent;color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer;width:100%;text-decoration:none}
+.back{background:none;border:0;color:#ff8a5c;font:15px Barlow,sans-serif;padding:0;min-height:32px;text-align:left;cursor:pointer;align-self:flex-start}
+.hero{background:#1c1c1c;border-radius:16px;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.tips{display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--soft)}
+.tips div{display:flex;gap:12px;align-items:center}
+.lbl{font-weight:600;font-size:15px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip{min-height:48px;padding:6px 4px;border-radius:10px;font:600 14px Barlow,sans-serif;cursor:pointer;background:transparent;color:var(--ink);border:1px solid #3a3a3a}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+input[type=number],input[type=text],input[type=tel]{min-height:50px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Barlow,sans-serif;width:100%}
+.drop{border:2px dashed #3a3a3a;border-radius:14px;min-height:84px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--soft);cursor:pointer;padding:12px;text-align:center}
+.drop.on{border-color:var(--acc);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:6px}
+.err{color:var(--bad);font-size:14px;min-height:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{background:#000;border-radius:16px;overflow:hidden;position:relative}
+.stage canvas{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;margin:0 auto}
+.prog{padding:12px 14px 14px;background:#1c1c1c;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.bar{height:8px;border-radius:9px;background:#333;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#vid{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+.score{display:flex;align-items:flex-end;gap:14px}
+.score b{font:700 104px/.85 "Barlow Condensed",sans-serif}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig{background:var(--card);border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif}
+.fig span{font-size:13px;color:var(--mut)}
+.rep{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid #262626;cursor:pointer}
+.rep .l{display:flex;align-items:center;gap:10px}
+.rep .n{width:48px;font-weight:700;font-size:15px}
+.rep .t{flex:1;height:10px;border-radius:9px;background:#262626;overflow:hidden}.rep .t i{display:block;height:100%}
+.rep .s{width:32px;text-align:right;font:700 20px "Barlow Condensed",sans-serif}
+.rep .f{font-size:13px;color:var(--soft);padding-left:58px}
+.fb{background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#dcd7ce}
+.fb h2{font-size:24px;color:var(--ink)}
+.offer{border:2px solid var(--acc);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.offer h2{font-size:28px}
+.ctrls{display:flex;gap:8px}
+.ctrls button{flex:1}
+main>#cv{display:none}
+#slot3 canvas{max-height:30vh}
+.spin{width:22px;height:22px;border:3px solid #444;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- 1. ENTRADA -->
+<section id="s1">
+ <div class="top"><span class="brand">Musculação Online</span><span class="mut">Análise gratuita</span></div>
+ <div class="hero">
+  <svg viewBox="0 0 342 210" aria-hidden="true">
+   <g stroke="#fff" stroke-opacity=".85" stroke-width="6" stroke-linecap="round" fill="none"><circle cx="214" cy="40" r="13"/><path d="M199 68 L160 136"/><path d="M199 68 L222 98 L208 72"/><path d="M190 184 L232 186"/></g>
+   <g stroke="#ff5a1f" stroke-width="7" stroke-linecap="round" fill="none"><path d="M160 136 L222 148"/><path d="M222 148 L202 184"/></g>
+   <circle cx="187" cy="66" r="22" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/>
+   <path d="M198 143 A26 26 0 0 0 211 168" fill="none" stroke="#ff5a1f" stroke-width="3"/><circle cx="222" cy="148" r="7" fill="#ff5a1f"/>
+   <text x="236" y="174" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="28">94°</text>
+   <rect x="14" y="14" width="104" height="72" rx="8" fill="#000" fill-opacity=".65"/>
+   <text x="26" y="36" fill="#fff" font-family="Barlow,sans-serif" font-weight="700" font-size="11">REPETIÇÕES</text>
+   <text x="26" y="62" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="28">3</text>
+   <text x="26" y="78" fill="#2ecc71" font-family="Barlow,sans-serif" font-weight="700" font-size="13">nota 92</text>
+  </svg>
+ </div>
+ <h1>EU MOSTRO, REPETIÇÃO POR REPETIÇÃO, ONDE O SEU AGACHAMENTO QUEBRA</h1>
+ <p class="soft">A mesma leitura que uso com meus alunos: profundidade, tronco, tempo de descida e velocidade. Resultado em cerca de 2 minutos.</p>
+ <button class="cta" id="go1">Analisar minha execução</button>
+ <div class="mut" style="display:flex;flex-direction:column;gap:4px"><span>O vídeo é analisado no seu celular e não é enviado para ninguém.</span><span>Prof. Rodrigo Ramos · 14 anos de MO, mais de 30 mil alunos.</span></div>
+</section>
+
+<!-- 2. ENVIO -->
+<section id="s2" hidden>
+ <button class="back" data-go="1">‹ Voltar</button>
+ <h1 style="font-size:32px">FILME DE LADO, COM O CORPO INTEIRO NO QUADRO</h1>
+ <div class="tips">
+  <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span id="dica">Celular parado, na altura do quadril</span></div>
+  <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 10h8M12 14l-3 7M12 14l3 7"/></svg><span>Da cabeça ao pé, uma pessoa só</span></div>
+  <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>De 3 a 12 repetições, até 60 segundos</span></div>
+ </div>
+ <div class="field"><span class="lbl">Qual exercício?</span><div class="chips" id="exs"></div></div>
+ <div class="row"><label class="lbl" for="alt">Sua altura</label><div class="row" style="justify-content:flex-end"><input id="alt" type="number" inputmode="numeric" min="120" max="230" value="165" style="width:96px"><span class="mut">cm</span></div></div>
+ <label class="drop" id="drop" for="file">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+  <span id="dropTxt">Escolher vídeo da galeria</span>
+ </label>
+ <input type="file" id="file" accept="video/*" hidden>
+ <p class="err" id="err2"></p>
+ <button class="cta" id="go2" disabled>Analisar repetições</button>
+</section>
+
+<!-- 3. PROCESSANDO + CAPTURA -->
+<section id="s3" hidden>
+ <div class="stage" id="slot3"></div>
+ <h1 style="font-size:30px" id="h3">ENQUANTO EU ANALISO: PARA ONDE MANDO O RELATÓRIO?</h1>
+ <p class="soft" id="p3">Você recebe a nota de cada repetição e o que corrigir na próxima série.</p>
+ <form id="lead" novalidate style="display:flex;flex-direction:column;gap:14px">
+  <div class="field"><label class="lbl" for="nome">Nome</label><input id="nome" type="text" autocomplete="given-name" placeholder="Como você se chama" maxlength="80"></div>
+  <div class="field"><label class="lbl" for="zap">WhatsApp com DDD</label><input id="zap" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" maxlength="20"></div>
+  <p class="err" id="err3"></p>
+  <button class="cta" id="go3" type="submit">Ver minha análise</button>
+  <span class="mut">Ao enviar, você aceita receber o relatório e o contato da Musculação Online pelo WhatsApp. Sem spam.</span>
+ </form>
+ <div id="wait" hidden style="display:flex;align-items:center;gap:12px" class="soft"><div class="spin"></div><span>Quase pronto. Terminando a análise do vídeo.</span></div>
+</section>
+
+<!-- 4. RESULTADO -->
+<section id="s4" hidden>
+ <div class="top mut" style="font-size:14px"><span id="r_ex"></span><span id="r_n"></span></div>
+ <div id="r_ok">
+  <div class="score"><b id="r_score"></b><span class="soft" style="padding-bottom:4px">nota média de execução, de 0 a 100</span></div>
+ </div>
+ <div class="figs" id="r_figs"></div>
+ <div class="stage" id="slot4"></div>
+ <div class="ctrls" id="ctrls"><button class="sec" id="play">Reproduzir</button><button class="sec" id="slow">Câmera lenta</button></div>
+ <div id="r_reps"></div>
+ <div class="fb" id="r_fb"></div>
+ <div class="offer">
+  <h2>QUER QUE UM PROFESSOR CORRIJA ISSO DENTRO DO SEU TREINO?</h2>
+  <span class="soft" style="font-size:15px;line-height:1.45">Na Musculação Online seu treino é montado por um professor, com base na sua avaliação, e trocado todo mês.</span>
+  <a class="cta" id="zapBtn" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Falar com um professor</a>
+ </div>
+ <button class="sec" id="exp">Baixar o vídeo com a análise</button>
+ <button class="sec" id="again">Analisar outro vídeo</button>
+ <p class="mut" id="r_msg"></p>
+ <p class="mut">Distâncias e velocidades têm margem de cerca de 10%. A câmera não avalia a curvatura da coluna nem a carga usada.</p>
+</section>
+
+<canvas id="cv"></canvas>
+<video id="vid" playsinline muted preload="auto"></video>
+</main>
+
+<script src="config.js"></script>
+<script src="mp/pose.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
