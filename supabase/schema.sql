@@ -44,7 +44,7 @@ create policy analises_insert on public.analises for insert to anon with check (
 
 -- visão para a equipe comercial (lida só pelo painel do Supabase ou pela chave service_role)
 create or replace view public.leads_com_nota with (security_invoker = true) as
-select l.created_at, l.nome, l.whatsapp, l.exercicio,
+select l.created_at, l.nome, l.whatsapp, coalesce(a.exercicio, l.exercicio) as exercicio,
        a.nota, a.repeticoes, a.erro_principal, a.queda_velocidade,
        l.origem->>'utm_source' as utm_source, l.origem->>'utm_campaign' as utm_campaign, l.id as lead_id
 from public.leads l
