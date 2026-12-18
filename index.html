@@ -65,6 +65,8 @@ input[type=number],input[type=text],input[type=tel]{min-height:50px;padding:10px
 .ctrls{display:flex;gap:8px}
 .ctrls button{flex:1}
 main>#cv{display:none}
+.conf{background:#1c1c1c;border:1px solid #3a3a3a;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.conf b{color:var(--acc)}
 #slot3 canvas{max-height:30vh}
 .spin{width:22px;height:22px;border:3px solid #444;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -77,13 +79,12 @@ main>#cv{display:none}
 <!-- 2. ENVIO -->
 <section id="s2">
  <div class="top"><span class="brand">Musculação Online</span><span class="mut">Análise gratuita</span></div>
- <h1 style="font-size:32px">FILME DE LADO, COM O CORPO INTEIRO NO QUADRO</h1>
+ <h1 style="font-size:32px">MANDE O VÍDEO DA SUA SÉRIE. EU IDENTIFICO O EXERCÍCIO E DOU NOTA PARA CADA REPETIÇÃO</h1>
  <div class="tips">
-  <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span id="dica">Celular parado, na altura do quadril</span></div>
+  <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Celular parado, de lado. De frente só para sumô, desenvolvimento, elevação lateral e barra</span></div>
   <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 10h8M12 14l-3 7M12 14l3 7"/></svg><span>Da cabeça ao pé, uma pessoa só</span></div>
   <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>De 3 a 12 repetições, até 60 segundos</span></div>
  </div>
- <div class="field"><span class="lbl">Qual exercício?</span><div class="chips" id="exs"></div></div>
  <div class="row"><label class="lbl" for="alt">Sua altura</label><div class="row" style="justify-content:flex-end"><input id="alt" type="number" inputmode="numeric" min="120" max="230" value="165" style="width:96px"><span class="mut">cm</span></div></div>
  <label class="drop" id="drop" for="file">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
@@ -113,6 +114,8 @@ main>#cv{display:none}
 <!-- 4. RESULTADO -->
 <section id="s4" hidden>
  <div class="top mut" style="font-size:14px"><span id="r_ex"></span><span id="r_n"></span></div>
+ <div class="conf" id="r_conf" hidden><span>Identifiquei <b id="r_exname"></b>. Está certo?</span><div class="ctrls"><button class="sec" id="confYes">Sim</button><button class="sec" id="confNo">Não, trocar</button></div></div>
+ <div class="chips" id="r_pick" hidden></div>
  <div id="r_ok">
   <div class="score"><b id="r_score"></b><span class="soft" style="padding-bottom:4px">nota média de execução, de 0 a 100</span></div>
  </div>
