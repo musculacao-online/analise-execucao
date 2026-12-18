@@ -229,11 +229,10 @@ function draw(){
 }
 
 /* ---------- navegação ---------- */
-function go(n){for(const k of [1,2,3,4])$('#s'+k).hidden=k!==n;
+function go(n){for(const k of [2,3,4])$('#s'+k).hidden=k!==n;
  if(n===3)$('#slot3').prepend(cv);if(n===4)$('#slot4').prepend(cv);
  window.scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
-$('#go1').addEventListener('click',()=>{go(2);ensurePose().catch(()=>{})});
 
 /* ---------- tela 2 ---------- */
 function renderEx(){
@@ -247,7 +246,7 @@ function loadFile(f){
  $('#err2').textContent='';
  if(!f)return;
  if(f.type&&!f.type.startsWith('video')){$('#err2').textContent='Escolha um arquivo de vídeo.';return}
- file=f;$('#dropTxt').textContent=f.name;$('#drop').classList.add('on');$('#go2').disabled=true;
+ file=f;ensurePose().catch(()=>{});$('#dropTxt').textContent=f.name;$('#drop').classList.add('on');$('#go2').disabled=true;
  video.src=URL.createObjectURL(f);video.load();
 }
 video.addEventListener('loadedmetadata',()=>{
