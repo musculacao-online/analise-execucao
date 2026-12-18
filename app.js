@@ -383,10 +383,10 @@ function draw(){
    const ex=EX[exKey];
    const chains=ex.chains?ex.chains(f):[ex.jp.map(k=>P(f,k))];
    chains.forEach(c=>{if(c.some(x=>!x))return;
-    g.strokeStyle='#ff5a1f';g.lineWidth=lw*1.8;g.beginPath();g.moveTo(c[0].x,c[0].y);g.lineTo(c[1].x,c[1].y);g.lineTo(c[2].x,c[2].y);g.stroke();
+    g.strokeStyle='#C8FF00';g.lineWidth=lw*1.8;g.beginPath();g.moveTo(c[0].x,c[0].y);g.lineTo(c[1].x,c[1].y);g.lineTo(c[2].x,c[2].y);g.stroke();
     const b=c[1],a1=Math.atan2(c[0].y-b.y,c[0].x-b.x),a2=Math.atan2(c[2].y-b.y,c[2].x-b.x);let df=a2-a1;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;
     g.lineWidth=lw;g.beginPath();g.arc(b.x,b.y,lw*9,a1,a1+df,df<0);g.stroke();
-    g.fillStyle='#ff5a1f';g.beginPath();g.arc(b.x,b.y,lw*2.2,0,7);g.fill();
+    g.fillStyle='#C8FF00';g.beginPath();g.arc(b.x,b.y,lw*2.2,0,7);g.fill();
     const val=ang(c[0],c[1],c[2]);
     if(!isNaN(val)){g.font=`700 ${fs}px "Barlow Condensed",sans-serif`;const m=a1+df/2,tx=b.x-Math.cos(m)*lw*16-fs*.6,ty=b.y-Math.sin(m)*lw*16+fs*.35;g.lineWidth=lw*1.6;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(R(val)+'°',tx,ty);g.fillStyle='#fff';g.fillText(R(val)+'°',tx,ty)}
    });
