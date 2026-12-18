@@ -304,7 +304,7 @@ function uuid(){if(crypto.randomUUID)return crypto.randomUUID();return'xxxxxxxx-
 function origem(){const q=new URLSearchParams(location.search),o={};for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(q.get(k))o[k]=q.get(k).slice(0,120);if(document.referrer)o.referrer=document.referrer.slice(0,200);return o}
 async function sb(table,row){
  if(!C.supabaseUrl||!C.supabaseAnonKey)return;
- const r=await fetch(`${C.supabaseUrl}/rest/v1/${table}`,{method:'POST',headers:{apikey:C.supabaseAnonKey,Authorization:'Bearer '+C.supabaseAnonKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+ const r=await fetch(`${C.supabaseUrl}/rest/v1/${table}`,{method:'POST',headers:Object.assign({apikey:C.supabaseAnonKey,'Content-Type':'application/json',Prefer:'return=minimal'},C.supabaseAnonKey.startsWith('sb_')?{}:{Authorization:'Bearer '+C.supabaseAnonKey}),body:JSON.stringify(row)});
  if(!r.ok)throw new Error(table+' '+r.status);
 }
 $('#lead').addEventListener('submit',async e=>{
